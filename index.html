@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixIt — Home Services Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LANDING PAGE ===== -->
+<div id="page-landing" class="page active">
+  <nav class="nav">
+    <div class="nav-logo">Fix<span>It</span></div>
+    <div class="nav-links">
+      <a href="#" onclick="showPage('page-browse')">Services</a>
+      <a href="#" onclick="showPage('page-about')">How It Works</a>
+      <button class="btn-ghost" onclick="showAuthModal('login')">Login</button>
+      <button class="btn-primary" onclick="showAuthModal('register')">Join Free</button>
+    </div>
+    <button class="nav-hamburger" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">✦ AI-Powered Matching</div>
+    <h1 class="hero-title">Your Home,<br><span>Fixed Right.</span></h1>
+    <p class="hero-sub">Describe your problem in plain language. Our AI finds the perfect service provider in seconds. No middlemen. No hassle.</p>
+    <div class="hero-search-wrapper">
+      <div class="hero-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="hero-search-input" placeholder="e.g. My kitchen sink is leaking badly..." />
+        <button class="search-btn" onclick="handleHeroSearch()">Find Help →</button>
+      </div>
+      <div class="emergency-toggle">
+        <label class="emergency-label">
+          <input type="checkbox" id="emergency-mode" onchange="toggleEmergencyMode()" />
+          <span class="emergency-text">🚨 Emergency Service (24/7 Priority)</span>
+        </label>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>2,400+</strong><span>Verified Providers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>18,000+</strong><span>Jobs Completed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.9★</strong><span>Avg. Rating</span></div>
+    </div>
+  </div>
+
+  <section class="categories-section">
+    <h2 class="section-title">Browse by Service</h2>
+    <div class="categories-grid">
+      <div class="cat-card" onclick="browseCategory('Plumbing')">
+        <div class="cat-icon">🔧</div>
+        <div class="cat-name">Plumbing</div>
+        <div class="cat-count">340 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Electrical')">
+        <div class="cat-icon">⚡</div>
+        <div class="cat-name">Electrical</div>
+        <div class="cat-count">210 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Cleaning')">
+        <div class="cat-icon">🧹</div>
+        <div class="cat-name">Cleaning</div>
+        <div class="cat-count">480 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Carpentry')">
+        <div class="cat-icon">🪚</div>
+        <div class="cat-name">Carpentry</div>
+        <div class="cat-count">155 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('AC & HVAC')">
+        <div class="cat-icon">❄️</div>
+        <div class="cat-name">AC & HVAC</div>
+        <div class="cat-count">190 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Painting')">
+        <div class="cat-icon">🎨</div>
+        <div class="cat-name">Painting</div>
+        <div class="cat-count">275 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Pest Control')">
+        <div class="cat-icon">🪲</div>
+        <div class="cat-name">Pest Control</div>
+        <div class="cat-count">120 providers</div>
+      </div>
+      <div class="cat-card" onclick="browseCategory('Appliance Repair')">
+        <div class="cat-icon">🔌</div>
+        <div class="cat-name">Appliance Repair</div>
+        <div class="cat-count">200 providers</div>
+      </div>
+    </div>
+
+    <div class="packages-section">
+      <h3 class="section-title" style="font-size:24px;margin-top:60px;margin-bottom:30px">Popular Service Packages</h3>
+      <div class="packages-grid">
+        <div class="package-card" onclick="selectPackage('Home Deep Clean')">
+          <div class="package-icon">🏠</div>
+          <div class="package-name">Home Deep Clean</div>
+          <div class="package-price">৳2,500</div>
+          <div class="package-desc">Full house cleaning including kitchen, bathrooms, and floors</div>
+          <div class="package-features">
+            <span>✓ 4 hours service</span>
+            <span>✓ Eco-friendly products</span>
+            <span>✓ Professional team</span>
+          </div>
+        </div>
+        <div class="package-card" onclick="selectPackage('Electrical Safety Check')">
+          <div class="package-icon">🔌</div>
+          <div class="package-name">Electrical Safety Check</div>
+          <div class="package-price">৳800</div>
+          <div class="package-desc">Complete electrical inspection and minor repairs</div>
+          <div class="package-features">
+            <span>✓ Wiring inspection</span>
+            <span>✓ Outlet testing</span>
+            <span>✓ Safety report</span>
+          </div>
+        </div>
+        <div class="package-card" onclick="selectPackage('Plumbing Maintenance')">
+          <div class="package-icon">🔧</div>
+          <div class="package-name">Plumbing Maintenance</div>
+          <div class="package-price">৳1,200</div>
+          <div class="package-desc">Preventive plumbing check and minor fixes</div>
+          <div class="package-features">
+            <span>✓ Leak detection</span>
+            <span>✓ Drain cleaning</span>
+            <span>✓ Fixture inspection</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2 class="section-title">How FixIt Works</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Describe Your Problem</h3>
+        <p>Type freely in your own words. Our AI understands and categorizes your home issue instantly.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>AI Suggests Providers</h3>
+        <p>Get matched with 3–5 verified local experts ranked by relevance, ratings, and availability.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Chat or Call</h3>
+        <p>Message the provider directly. Discuss the job, ask questions, and agree on details.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Book & Get Fixed</h3>
+        <p>Confirm a time slot. The provider comes to you. Rate the service after completion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-box">
+      <h2>Are you a service professional?</h2>
+      <p>Join FixIt and grow your business. Get matched with homeowners who need your exact skills.</p>
+      <button class="btn-primary large" onclick="showAuthModal('register-provider')">Join as Provider →</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">Fix<span>It</span></div>
+    <p>© 2026 FixIt Platform. Connecting homes with trusted hands.</p>
+  </footer>
+</div>
+
+<!-- ===== AI MATCHING PAGE ===== -->
+<div id="page-ai-match" class="page">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('page-landing')" style="cursor:pointer">Fix<span>It</span></div>
+    <div class="nav-links">
+      <button class="btn-ghost" onclick="showPage('page-landing')">← Back</button>
+      <button class="btn-ghost" onclick="showAuthModal('login')">Login</button>
+    </div>
+  </nav>
+
+  <div class="ai-match-container">
+    <div class="ai-problem-panel">
+      <h2>Describe Your Problem</h2>
+      <p class="panel-sub">Be as detailed as you like — our AI will analyze it</p>
+      <textarea id="problem-textarea" placeholder="e.g. My bathroom ceiling has a water stain and I think there's a leak from the apartment above. The stain has been growing for 2 weeks. It's about 30cm wide and dripping slightly when it rains..."></textarea>
+      <div class="photo-upload-section">
+        <label for="problem-photos" class="photo-upload-label">
+          <span class="photo-icon">📷</span>
+          <span>Add Photos (Optional)</span>
+        </label>
+        <input type="file" id="problem-photos" multiple accept="image/*" style="display:none" onchange="handlePhotoUpload(event)" />
+        <div id="photo-preview" class="photo-preview"></div>
+      </div>
+      <div class="location-row">
+        <input type="text" id="location-input" placeholder="📍 Your area / neighborhood" />
+      </div>
+      <button class="btn-primary large full-width" onclick="runAIMatch()" id="ai-match-btn">
+        <span id="ai-btn-text">✨ Analyze & Find Providers</span>
+      </button>
+    </div>
+
+    <div class="ai-results-panel" id="ai-results-panel">
+      <div class="ai-analysis-box" id="ai-analysis-box" style="display:none">
+        <div class="ai-label">🤖 AI Analysis</div>
+        <div id="ai-analysis-text"></div>
+        <div id="ai-tags"></div>
+      </div>
+      <div class="ai-analysis-box" id="ai-action-plan" style="display:none"></div>
+
+      <div id="provider-results"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BROWSE PAGE ===== -->
+<div id="page-browse" class="page">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('page-landing')" style="cursor:pointer">Fix<span>It</span></div>
+    <div class="nav-links">
+      <button class="btn-ghost" onclick="showPage('page-landing')">← Home</button>
+      <button class="btn-ghost" onclick="showAuthModal('login')">Login</button>
+      <button class="btn-primary" onclick="showAuthModal('register')">Join</button>
+    </div>
+  </nav>
+
+  <div class="browse-container">
+    <div class="browse-filters">
+      <h3>Filter Services</h3>
+      <div class="filter-group">
+        <label>Category</label>
+        <select id="filter-category" onchange="filterProviders()">
+          <option value="">All Categories</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>Cleaning</option>
+          <option>Carpentry</option>
+          <option>AC & HVAC</option>
+          <option>Painting</option>
+          <option>Pest Control</option>
+          <option>Appliance Repair</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Rating</label>
+        <select id="filter-rating" onchange="filterProviders()">
+          <option value="">Any</option>
+          <option value="4">4★ & above</option>
+          <option value="4.5">4.5★ & above</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Availability</label>
+        <select id="filter-avail" onchange="filterProviders()">
+          <option value="">Any</option>
+          <option value="today">Available Today</option>
+          <option value="weekend">This Weekend</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="browse-main">
+      <div class="browse-header">
+        <h2 id="browse-title">All Service Providers</h2>
+        <span id="browse-count" class="result-count"></span>
+      </div>
+      <div class="providers-grid" id="browse-providers-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== USER DASHBOARD ===== -->
+<div id="page-user-dashboard" class="page">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('page-landing')" style="cursor:pointer">Fix<span>It</span></div>
+    <div class="nav-links">
+      <button class="btn-ghost" onclick="showPage('page-ai-match')">Find Help</button>
+      <div class="user-avatar-nav" onclick="toggleUserMenu()">
+        <span id="nav-user-initial">U</span>
+        <span id="nav-user-name">User</span> ▾
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebar-avatar-user">U</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-name" id="sidebar-name-user">User Name</div>
+          <div class="sidebar-badge user-badge">Homeowner</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" onclick="showDashTab('tab-find')">🔍 Find Service</a>
+        <a class="sidebar-link" onclick="showDashTab('tab-bookings')">📅 My Bookings</a>
+        <a class="sidebar-link" onclick="showDashTab('tab-messages')">💬 Messages</a>
+        <a class="sidebar-link" onclick="showDashTab('tab-profile')">👤 Profile</a>
+        <a class="sidebar-link logout" onclick="logout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="dashboard-content">
+      <!-- FIND TAB -->
+      <div id="tab-find" class="dash-tab active">
+        <h2>Find a Service</h2>
+        <div class="find-problem-box">
+          <textarea id="dash-problem-input" placeholder="Describe your problem... e.g. My washing machine makes a loud noise and won't spin properly"></textarea>
+          <div class="find-row">
+            <input type="text" id="dash-location" placeholder="📍 Location" />
+            <button class="btn-primary" onclick="runDashAIMatch()">✨ Find Providers</button>
+          </div>
+        </div>
+        <div id="dash-ai-output"></div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="tab-bookings" class="dash-tab">
+        <h2>My Bookings</h2>
+        <div id="user-bookings-list"></div>
+      </div>
+
+      <!-- MESSAGES TAB -->
+      <div id="tab-messages" class="dash-tab">
+        <h2>Messages</h2>
+        <div class="messages-layout">
+          <div class="msg-list" id="user-msg-list"></div>
+          <div class="msg-chat" id="user-msg-chat">
+            <div class="msg-chat-empty">Select a conversation to start chatting</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" class="dash-tab">
+        <h2>My Profile</h2>
+        <div class="profile-form" id="user-profile-form"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROVIDER DASHBOARD ===== -->
+<div id="page-provider-dashboard" class="page">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('page-landing')" style="cursor:pointer">Fix<span>It</span></div>
+    <div class="nav-links">
+      <div class="user-avatar-nav" onclick="toggleUserMenu()">
+        <span id="nav-prov-initial">P</span>
+        <span id="nav-prov-name">Provider</span> ▾
+      </div>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar provider-avatar" id="sidebar-avatar-prov">P</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-name" id="sidebar-name-prov">Provider</div>
+          <div class="sidebar-badge prov-badge">Service Pro</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" onclick="showProvTab('ptab-overview')">📊 Overview</a>
+        <a class="sidebar-link" onclick="showProvTab('ptab-requests')">📥 Requests</a>
+        <a class="sidebar-link" onclick="showProvTab('ptab-bookings')">📅 Bookings</a>
+        <a class="sidebar-link" onclick="showProvTab('ptab-messages')">💬 Messages</a>
+        <a class="sidebar-link" onclick="showProvTab('ptab-services')">🛠 My Services</a>
+        <a class="sidebar-link" onclick="showProvTab('ptab-profile')">👤 Profile</a>
+        <a class="sidebar-link logout" onclick="logout()">🚪 Logout</a>
+      </nav>
+    </div>
+
+    <div class="dashboard-content">
+      <!-- OVERVIEW TAB -->
+      <div id="ptab-overview" class="dash-tab active">
+        <h2>Dashboard Overview</h2>
+        <div class="overview-stats">
+          <div class="ov-stat"><div class="ov-num" id="ov-pending">0</div><div class="ov-label">Pending Requests</div></div>
+          <div class="ov-stat"><div class="ov-num" id="ov-active">0</div><div class="ov-label">Active Bookings</div></div>
+          <div class="ov-stat"><div class="ov-num" id="ov-done">0</div><div class="ov-label">Completed Jobs</div></div>
+          <div class="ov-stat"><div class="ov-num" id="ov-rating">—</div><div class="ov-label">Avg Rating</div></div>
+        </div>
+        <div class="recent-activity">
+          <h3>Recent Activity</h3>
+          <div id="prov-activity-list"></div>
+        </div>
+      </div>
+
+      <!-- REQUESTS TAB -->
+      <div id="ptab-requests" class="dash-tab">
+        <h2>Incoming Requests</h2>
+        <div id="prov-requests-list"></div>
+      </div>
+
+      <!-- BOOKINGS TAB -->
+      <div id="ptab-bookings" class="dash-tab">
+        <h2>My Bookings</h2>
+        <div id="prov-bookings-list"></div>
+      </div>
+
+      <!-- MESSAGES TAB -->
+      <div id="ptab-messages" class="dash-tab">
+        <h2>Messages</h2>
+        <div class="messages-layout">
+          <div class="msg-list" id="prov-msg-list"></div>
+          <div class="msg-chat" id="prov-msg-chat">
+            <div class="msg-chat-empty">Select a conversation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TAB -->
+      <div id="ptab-services" class="dash-tab">
+        <h2>My Services</h2>
+        <button class="btn-primary" onclick="openAddServiceModal()">+ Add Service</button>
+        <div id="prov-services-list" style="margin-top:20px"></div>
+      </div>
+
+      <!-- PROFILE TAB -->
+      <div id="ptab-profile" class="dash-tab">
+        <h2>My Profile</h2>
+        <div id="prov-profile-form"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROVIDER PROFILE PAGE ===== -->
+<div id="page-provider-profile" class="page">
+  <nav class="nav">
+    <div class="nav-logo" onclick="showPage('page-landing')" style="cursor:pointer">Fix<span>It</span></div>
+    <div class="nav-links">
+      <button class="btn-ghost" id="prov-profile-back">← Back</button>
+    </div>
+  </nav>
+  <div id="provider-profile-content" class="provider-profile-page"></div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Auth Modal -->
+<div id="auth-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div id="auth-modal-content"></div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div id="booking-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('booking-modal').classList.remove('active')">✕</button>
+    <div id="booking-modal-content"></div>
+  </div>
+</div>
+
+<!-- Add Service Modal -->
+<div id="service-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('service-modal').classList.remove('active')">✕</button>
+    <div id="service-modal-content"></div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="payment-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePaymentModal()">✕</button>
+    <div id="payment-modal-content"></div>
+  </div>
+</div>
+
+<!-- Compare Modal -->
+<div id="compare-modal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('compare-modal').classList.remove('active')">✕</button>
+    <div id="compare-modal-content"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+  <div id="emergency-fab" class="emergency-fab" onclick="quickEmergency()" title="Quick Emergency Help">
+    🚨
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
